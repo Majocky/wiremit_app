@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.example.wiremit_app"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = maxOf(flutter.compileSdkVersion, 36) // plugins compile against 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -24,7 +24,8 @@ android {
         applicationId = "com.example.wiremit_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // 23+: flutter_secure_storage and local_auth.
+        minSdk = maxOf(flutter.minSdkVersion, 23)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
