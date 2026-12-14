@@ -1,0 +1,5 @@
+{
+  "customer": { "first_name": "Rudo", "last_name": "Moyo" },
+  "balance": { "currency": "USD", "amount_cents": 124050 },
+  "card": { "brand": "Visa", "product": "Wiremit Visa", "last4": "4417", "expiry": "08/29", "status": "active" }
+}
