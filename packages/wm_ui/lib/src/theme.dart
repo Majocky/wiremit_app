@@ -44,9 +44,7 @@ ThemeData buildWmTheme(WmColors c, Brightness brightness) {
       thumbColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? c.onPrimary : c.textSecondary,
       ),
-      trackColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? c.primary : c.surfaceMuted,
-      ),
+      trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? c.primary : c.surfaceMuted),
       trackOutlineColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected) ? c.primary : c.textSecondary,
       ),
@@ -55,33 +53,23 @@ ThemeData buildWmTheme(WmColors c, Brightness brightness) {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       side: BorderSide(color: c.textSecondary, width: 1.5),
       fillColor: WidgetStateProperty.resolveWith(
-        (s) =>
-            s.contains(WidgetState.selected) ? c.primary : Colors.transparent,
+        (s) => s.contains(WidgetState.selected) ? c.primary : Colors.transparent,
       ),
       checkColor: WidgetStatePropertyAll(c.onPrimary),
     ),
-    progressIndicatorTheme: ProgressIndicatorThemeData(
-      color: c.primary,
-      linearTrackColor: c.surfaceMuted,
-    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(color: c.primary, linearTrackColor: c.surfaceMuted),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: c.textPrimary,
       contentTextStyle: WmText.body.copyWith(color: c.background),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(WmRadius.card),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(WmRadius.card)),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: c.surface,
       modalBackgroundColor: c.surface,
       showDragHandle: true,
       dragHandleColor: c.border,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(WmRadius.card),
-        ),
-      ),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(WmRadius.card))),
     ),
     textSelectionTheme: TextSelectionThemeData(cursorColor: c.primary),
     extensions: [c],

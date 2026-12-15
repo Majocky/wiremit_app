@@ -87,16 +87,15 @@ class Dashboard {
 
   String get fullName => '$firstName $lastName';
 
-  Dashboard copyWith({CardInfo? card, IdentityStatus? identityStatus}) =>
-      Dashboard(
-        firstName: firstName,
-        lastName: lastName,
-        balanceCents: balanceCents,
-        currency: currency,
-        card: card ?? this.card,
-        identityStatus: identityStatus ?? this.identityStatus,
-        activities: activities,
-      );
+  Dashboard copyWith({CardInfo? card, IdentityStatus? identityStatus}) => Dashboard(
+    firstName: firstName,
+    lastName: lastName,
+    balanceCents: balanceCents,
+    currency: currency,
+    card: card ?? this.card,
+    identityStatus: identityStatus ?? this.identityStatus,
+    activities: activities,
+  );
 }
 
 /// Full card details, only available after biometric confirmation.

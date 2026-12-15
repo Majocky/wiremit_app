@@ -1,5 +1,6 @@
 name: wiremit_app
 description: "Wiremit take-home practical: dashboard, add to wallet and identity verification."
+publish_to: 'none'
 
 version: 1.0.0+1
 

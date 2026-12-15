@@ -15,10 +15,7 @@ Future<void> main() async {
 
   // Restore the theme before the first frame (no light-to-dark flash), and
   // remove any identity captures left behind if the app was killed mid-flow.
-  await Future.wait([
-    settings.restore(),
-    services.imageStore.deleteAll().catchError((Object _) {}),
-  ]);
+  await Future.wait([settings.restore(), services.imageStore.deleteAll().catchError((Object _) {})]);
 
   runApp(WiremitApp(services: services, settings: settings));
 }

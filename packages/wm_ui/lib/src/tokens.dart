@@ -36,11 +36,9 @@ class WmMotion {
   static const Duration normal = Duration(milliseconds: 200);
   static const Curve curve = Curves.easeOut;
 
-  static bool reduced(BuildContext context) =>
-      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+  static bool reduced(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-  static Duration of(BuildContext context) =>
-      reduced(context) ? Duration.zero : normal;
+  static Duration of(BuildContext context) => reduced(context) ? Duration.zero : normal;
 }
 
 /// Type scale (Poppins, bundled). Flutter's `height` is a multiplier,
@@ -57,36 +55,11 @@ class WmText {
     fontWeight: FontWeight.w600,
     fontFeatures: _tabular,
   );
-  static const title = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 22,
-    height: 28 / 22,
-    fontWeight: FontWeight.w600,
-  );
-  static const heading = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 17,
-    height: 24 / 17,
-    fontWeight: FontWeight.w500,
-  );
-  static const body = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 15,
-    height: 22 / 15,
-    fontWeight: FontWeight.w400,
-  );
-  static const caption = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 13,
-    height: 18 / 13,
-    fontWeight: FontWeight.w400,
-  );
-  static const button = TextStyle(
-    fontFamily: fontFamily,
-    fontSize: 15,
-    height: 20 / 15,
-    fontWeight: FontWeight.w600,
-  );
+  static const title = TextStyle(fontFamily: fontFamily, fontSize: 22, height: 28 / 22, fontWeight: FontWeight.w600);
+  static const heading = TextStyle(fontFamily: fontFamily, fontSize: 17, height: 24 / 17, fontWeight: FontWeight.w500);
+  static const body = TextStyle(fontFamily: fontFamily, fontSize: 15, height: 22 / 15, fontWeight: FontWeight.w400);
+  static const caption = TextStyle(fontFamily: fontFamily, fontSize: 13, height: 18 / 13, fontWeight: FontWeight.w400);
+  static const button = TextStyle(fontFamily: fontFamily, fontSize: 15, height: 20 / 15, fontWeight: FontWeight.w600);
 
   /// Body with tabular digits, for amounts in lists.
   static const amount = TextStyle(
@@ -173,8 +146,7 @@ class WmColors extends ThemeExtension<WmColors> {
     onCardArt: Color(0xFFFFFFFF),
   );
 
-  static WmColors of(BuildContext context) =>
-      Theme.of(context).extension<WmColors>() ?? light;
+  static WmColors of(BuildContext context) => Theme.of(context).extension<WmColors>() ?? light;
 
   @override
   WmColors copyWith() => this;
