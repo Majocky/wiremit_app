@@ -14,7 +14,7 @@ face checks are mocked inside the app.
 Requirements: Flutter **3.29.3 stable** (Dart 3.7), Android SDK 23+ or Xcode 15+ / iOS 13+.
 
 ```bash
-git clone <this repo>
+git clone https://github.com/Majocky/wiremit_app.git
 cd wiremit_app
 flutter pub get
 flutter run            # pick an emulator, simulator or device
@@ -31,15 +31,20 @@ cd packages/wm_ui && flutter analyze && flutter test   # components + golden tes
 flutter test --update-goldens                      # (in packages/wm_ui) regenerate goldens
 ```
 
-CI (`.github/workflows/ci.yml`) 
-CI (.github/workflows/ci.yml) runs on every push, in three jobs: analyze-and-test (Linux): formatting check, flutter analyze, and the app tests test-components (Windows): the `wm_ui` tests, including the golden tests. The goldens were generated on Windows, so they're compared on Windows. build-ios (macOS): builds the iOS app without signing. All three jobs pass.
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs on every push, in three jobs:
+
+* `analyze-and-test` (Linux): formatting check, `flutter analyze`, and the app tests.
+* `test-components` (Windows): the `wm_ui` tests, including the golden tests. The goldens were generated on Windows, so they're compared on Windows.
+* `build-ios` (macOS): builds the iOS app without signing.
+
+All three jobs pass.
 
 ### Tested on
 
 | Device | Result |
 |---|---|
-| `flutter test` `flutter test --plain-name "200% text" -r expanded` (Windows 11, Flutter 3.29.3) | 51 app tests + 5 component tests pass, incl. 200 % text at 360 dp in light and dark |
-| Android 11 emulator (1080×2280, 440 dpi) | Flows A and B end to end in light and dark: wrong and valid code, Card added, live camera, liveness, submit. Card details block screenshots and re-mask after 30 s. Captures stored as `.enc` (no JPEG header) and deleted on submit |
+| `flutter test` (Windows 11, Flutter 3.29.3) | 53 app tests + 5 component tests pass, incl. 200 % text at 360 dp in light and dark |
+| Samsung Galaxy M34 (SM-M346B), real phone | Ran the app in debug and profile mode; measured startup and Activity list scrolling with DevTools |
 | iOS simulator (e.g. iPhone 15) | Not tested on iOS: I develop on Windows. |
 
 ### Debug switches (Profile tab → Developer options)
@@ -206,8 +211,7 @@ The card artwork stays dark green in both themes (white on it: 15.4 : 1).
 
 ### Startup and DevTools note
 
-**Startup** (`flutter run --profile --trace-startup` on [phone model], single run each):
-first frame rasterized went from **1,238 ms** to **980 ms** after the change below.
+**Startup** (`flutter run --profile --trace-startup` on Samsung Galaxy M34 (SM-M346B), single run each): first frame rasterized went from **1,238 ms** to **980 ms** after the change below.
 
 **What I observed in DevTools and changed:** Rebuild Stats (debug mode, since the tracker only works
 there) showed that `IndexedStack` built all four tabs at startup. The Cards screen was built and
@@ -223,10 +227,7 @@ After: ![Rebuild stats after](docs/devtools-after.png)
 and the skeleton pulse is the most rebuilt widget while loading (one animation controller per block).
 Sharing one controller is a next step.
 
-Then open DevTools → Performance, scroll the Activity tab quickly and record frame times. Add a
-screenshot to `docs/` and describe one thing you observed and changed. Candidates to look at: the
-skeleton pulse (now one `AnimationController` per block), raster time on the activity list, and the
-`Future.wait` that restores settings and cleans up captures before the first frame.
+![Activity list at 60 fps](docs/devtools-activity-60fps.png)
 
 ---
 
@@ -283,7 +284,7 @@ The wallet button is black, which doesn't match the Wiremit colours. I kept it b
 **Apps I aspire to match:**
 EcoCash Super App: I like that it lets me hide my balance with an eye icon, which matters when people around can see my phone. My app's dashboard has the same hide-balance eye, and the choice is remembered.
 
-InnBucks: I like that the main sections are always in the bottom navigation bar, so I can move around the app with one tap from anywhere. My app uses the same idea with four bottom tabs (Home,Cards, Activity, Profile). Keeping it to four follows Hick's law: fewer choices make it faster to find what you need.
+InnBucks: I like that the main sections are always in the bottom navigation bar, so I can move around the app with one tap from anywhere. My app uses the same idea with four bottom tabs (Home, Cards, Activity, Profile). Keeping it to four follows Hick's law: fewer choices make it faster to find what you need.
 
 ---
 
