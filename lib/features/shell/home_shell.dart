@@ -17,19 +17,27 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
-  void _select(int i) => setState(() => _index = i);
+  /// Tabs that have been opened at least once. Only these are built, so
+  /// startup builds just the dashboard instead of all four tabs.
+  final Set<int> _visited = {0};
+
+  void _select(int i) => setState(() {
+    _index = i;
+    _visited.add(i);
+  });
 
   @override
   Widget build(BuildContext context) {
+    final tabs = <Widget>[
+      DashboardScreen(onSeeAllActivity: () => _select(2)),
+      const CardDetailsScreen(asTab: true),
+      const ActivityScreen(asTab: true),
+      const ProfileScreen(),
+    ];
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: [
-          DashboardScreen(onSeeAllActivity: () => _select(2)),
-          const CardDetailsScreen(asTab: true),
-          const ActivityScreen(asTab: true),
-          const ProfileScreen(),
-        ],
+        children: [for (var i = 0; i < tabs.length; i++) _visited.contains(i) ? tabs[i] : const SizedBox.shrink()],
       ),
       bottomNavigationBar: _BottomNav(index: _index, onSelect: _select),
     );
